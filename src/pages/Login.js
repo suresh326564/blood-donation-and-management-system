@@ -1,27 +1,46 @@
 import React, { useState } from 'react';
-import { Link, useLocation } from 'react-router-dom';
-import InputField from '../components/InputField';
-import AlertBox from '../components/AlertBox';
+import { useNavigate, Link } from 'react-router-dom';
+import Alert from '../components/Alert';
 import './Login.css';
 
-const Login = ({ onLogin, role: propRole }) => {
-  const location = useLocation();
-  const role = location.state?.role || propRole || 'donor';
+const Login = ({ onLogin }) => {
+  const navigate = useNavigate();
   const [formData, setFormData] = useState({
     email: '',
-    password: '',
-    role: role
+    password: ''
   });
+  
   const [errors, setErrors] = useState({});
-  const [alert, setAlert] = useState(null);
-  const [isLoading, setIsLoading] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [alert, setAlert] = useState({ show: false, message: '', type: 'info' });
+  const [showPassword, setShowPassword] = useState(false);
 
-  const handleChange = (e) => {
+  const validateForm = () => {
+    const newErrors = {};
+
+    // Email validation
+    if (!formData.email) {
+      newErrors.email = 'Email is required';
+    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) {
+      newErrors.email = 'Please enter a valid email address';
+    }
+
+    // Password validation
+    if (!formData.password) {
+      newErrors.password = 'Password is required';
+    }
+
+    setErrors(newErrors);
+    return Object.keys(newErrors).length === 0;
+  };
+
+  const handleInputChange = (e) => {
     const { name, value } = e.target;
     setFormData(prev => ({
       ...prev,
       [name]: value
     }));
+    
     // Clear error when user starts typing
     if (errors[name]) {
       setErrors(prev => ({
@@ -31,148 +50,221 @@ const Login = ({ onLogin, role: propRole }) => {
     }
   };
 
-  const validateForm = () => {
-    const newErrors = {};
-
-    if (!formData.email) {
-      newErrors.email = 'Email is required';
-    } else if (!/\S+@\S+\.\S+/.test(formData.email)) {
-      newErrors.email = 'Email is invalid';
-    }
-
-    if (!formData.password) {
-      newErrors.password = 'Password is required';
-    } else if (formData.password.length < 6) {
-      newErrors.password = 'Password must be at least 6 characters';
-    }
-
-    setErrors(newErrors);
-    return Object.keys(newErrors).length === 0;
+  const togglePasswordVisibility = () => {
+    setShowPassword(!showPassword);
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     
     if (!validateForm()) {
+      setAlert({
+        show: true,
+        message: 'Please fix the errors in the form',
+        type: 'error'
+      });
       return;
     }
 
-    setIsLoading(true);
-    setAlert(null);
+    setIsSubmitting(true);
 
     try {
-      // Simulate API call
-      await new Promise(resolve => setTimeout(resolve, 1000));
+      // Hardcoded admin login check
+      if (
+        formData.email.toLowerCase() === 'admin@bdms.com' &&
+        formData.password === 'admin123'
+      ) {
+        const adminUser = {
+          id: 'admin',
+          fullName: 'Admin',
+          email: 'admin@bdms.com',
+          role: 'admin',
+          location: 'Head Office',
+          bloodGroup: 'N/A'
+        };
+        const sessionData = {
+          user: adminUser,
+          loggedInAt: new Date().toISOString()
+        };
+        localStorage.setItem('session', JSON.stringify(sessionData));
+        setAlert({
+          show: true,
+          message: 'Welcome, Admin! You have logged in successfully.',
+          type: 'success'
+        });
+        if (onLogin) {
+          onLogin(adminUser);
+        }
+        setTimeout(() => {
+          navigate('/admin');
+        }, 1500);
+        setIsSubmitting(false);
+        return;
+      }
+
+      // Get users from localStorage
+      const users = JSON.parse(localStorage.getItem('users') || '[]');
       
-      // Mock user data based on role
-      const userData = {
-        id: 1,
-        name: formData.email.split('@')[0],
-        email: formData.email,
-        role: formData.role,
-        bloodGroup: formData.role === 'donor' ? 'O+' : null
+      // Find user by email
+      const user = users.find(u => 
+        u.email.toLowerCase() === formData.email.toLowerCase() && 
+        u.password === formData.password
+      );
+
+      if (!user) {
+        setAlert({
+          show: true,
+          message: 'Invalid email or password. Please try again.',
+          type: 'error'
+        });
+        setIsSubmitting(false);
+        return;
+      }
+
+      if (!user.isActive) {
+        setAlert({
+          show: true,
+          message: 'Your account has been deactivated. Please contact support.',
+          type: 'error'
+        });
+        setIsSubmitting(false);
+        return;
+      }
+
+      // Create session data
+      const sessionData = {
+        user: {
+          id: user.id,
+          fullName: user.fullName,
+          email: user.email,
+          role: user.role,
+          location: user.location,
+          bloodGroup: user.bloodGroup
+        },
+        loggedInAt: new Date().toISOString()
       };
 
-      onLogin(userData);
+      // Store session in localStorage
+      localStorage.setItem('session', JSON.stringify(sessionData));
+
       setAlert({
-        type: 'success',
-        message: 'Login successful! Redirecting...'
+        show: true,
+        message: `Welcome back, ${user.fullName}!`,
+        type: 'success'
       });
+
+      // Call the parent's onLogin function
+      if (onLogin) {
+        onLogin(sessionData.user);
+      }
+
+      // Redirect after a short delay
+      setTimeout(() => {
+        navigate('/user-home');
+      }, 1500);
+
     } catch (error) {
       setAlert({
-        type: 'error',
-        message: 'Login failed. Please check your credentials.'
+        show: true,
+        message: 'Login failed. Please try again.',
+        type: 'error'
       });
     } finally {
-      setIsLoading(false);
+      setIsSubmitting(false);
     }
+  };
+
+  const closeAlert = () => {
+    setAlert({ show: false, message: '', type: 'info' });
   };
 
   return (
     <div className="login-page">
-      <div className="container">
-        <div className="login-container">
-          <div className="login-card card">
-            <div className="login-header">
-              <div className="login-logo">
-                <span className="heart-icon">❤️</span>
-                <h1>BloodDonate</h1>
-              </div>
-              <h2>Welcome Back</h2>
-              <p>Sign in to your account to continue</p>
-            </div>
+      <div className="login-container">
+        <div className="login-card">
+          <div className="login-header">
+            <h1>Welcome Back</h1>
+            <p>Sign in to your blood donation account</p>
+          </div>
 
-            {alert && (
-              <AlertBox
-                type={alert.type}
-                message={alert.message}
-                onClose={() => setAlert(null)}
-              />
-            )}
+          <Alert 
+            message={alert.message}
+            type={alert.type}
+            show={alert.show}
+            onClose={closeAlert}
+          />
 
-            <form onSubmit={handleSubmit} className="login-form">
-              <InputField
-                label="Email Address"
+          <form onSubmit={handleSubmit} className="login-form">
+            <div className="form-group">
+              <label htmlFor="email">Email Address</label>
+              <input
                 type="email"
+                id="email"
                 name="email"
                 value={formData.email}
-                onChange={handleChange}
-                placeholder="Enter your email"
-                error={errors.email}
-                required
+                onChange={handleInputChange}
+                className={`form-control ${errors.email ? 'error' : ''}`}
+                placeholder="Enter your email address"
+                autoComplete="email"
               />
+              {errors.email && <span className="error-message">{errors.email}</span>}
+            </div>
 
-              <InputField
-                label="Password"
-                type="password"
+            <div className="form-group">
+              <label htmlFor="password">Password</label>
+              <input
+                type={showPassword ? 'text' : 'password'}
+                id="password"
                 name="password"
                 value={formData.password}
-                onChange={handleChange}
+                onChange={handleInputChange}
+                className={`form-control ${errors.password ? 'error' : ''}`}
                 placeholder="Enter your password"
-                error={errors.password}
-                required
+                autoComplete="current-password"
               />
-
-              {role !== 'admin' && (
-                <div className="form-group">
-                  <label className="form-label">Login As</label>
-                  <select
-                    name="role"
-                    value={formData.role}
-                    onChange={handleChange}
-                    className="form-select"
-                  >
-                    <option value="donor">Blood Donor</option>
-                    <option value="recipient">Blood Recipient</option>
-                    <option value="admin">Admin</option>
-                  </select>
-                </div>
-              )}
-
               <button
-                type="submit"
-                className="btn btn-primary btn-large login-btn"
-                disabled={isLoading}
+                type="button"
+                className="password-toggle"
+                onClick={togglePasswordVisibility}
               >
-                {isLoading ? (
-                  <>
-                    <div className="spinner-small"></div>
-                    Signing In...
-                  </>
-                ) : (
-                  'Sign In'
-                )}
+                {showPassword ? '🙈' : '👁'}
               </button>
-            </form>
-
-            <div className="login-footer">
-              <p>
-                Don't have an account?{' '}
-                <Link to="/register" className="link-primary">
-                  Sign up here
-                </Link>
-              </p>
+              {errors.password && <span className="error-message">{errors.password}</span>}
             </div>
+
+            <div className="form-options">
+              <label className="remember-me">
+                <input type="checkbox" />
+                <span>Remember me</span>
+              </label>
+              <Link to="/forgot-password" className="forgot-password">
+                Forgot Password?
+              </Link>
+            </div>
+
+            <button 
+              type="submit" 
+              className="btn btn-primary login-btn"
+              disabled={isSubmitting}
+            >
+              {isSubmitting ? (
+                <>
+                  <span className="spinner"></span>
+                  Signing In...
+                </>
+              ) : (
+                'Sign In'
+              )}
+            </button>
+          </form>
+
+          <div className="register-link">
+            <p>
+              Don't have an account?{' '}
+              <Link to="/register" className="link">
+                Create one here
+              </Link>
+            </p>
           </div>
         </div>
       </div>

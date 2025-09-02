@@ -294,158 +294,654 @@ td {
   font-weight: 500;
 }
 
-/* Responsive Design */
+/* Blood Group Badge */
+.blood-group-badge {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: white;
+  padding: 0.25rem 0.75rem;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  display: inline-block;
+  text-align: center;
+  min-width: 50px;
+}
+
+/* Action Buttons */
+.btn-block {
+  background: linear-gradient(135deg, #ff6b6b, #ee5a24) !important;
+  margin-right: 0.5rem;
+}
+
+.btn-unblock {
+  background: linear-gradient(135deg, #48bb78, #38a169) !important;
+  margin-right: 0.5rem;
+}
+
+.btn-remove {
+  background: linear-gradient(135deg, #e53e3e, #c53030) !important;
+}
+
+.btn-block:hover {
+  box-shadow: 0 4px 15px rgba(238, 90, 36, 0.4) !important;
+}
+
+.btn-unblock:hover {
+  box-shadow: 0 4px 15px rgba(72, 187, 120, 0.4) !important;
+}
+
+.btn-remove:hover {
+  box-shadow: 0 4px 15px rgba(229, 62, 62, 0.4) !important;
+}
+
+/* Enhanced Status Badges */
+.status-badge.active {
+  background: linear-gradient(135deg, #48bb78, #38a169);
+  color: white;
+  padding: 0.4rem 1rem;
+  border-radius: 25px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  display: inline-block;
+  text-align: center;
+  min-width: 80px;
+}
+
+.status-badge.blocked {
+  background: linear-gradient(135deg, #f56565, #e53e3e);
+  color: white;
+  padding: 0.4rem 1rem;
+  border-radius: 25px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  display: inline-block;
+  text-align: center;
+  min-width: 80px;
+}
+
+/* Enhanced Table Styles */
+.admin-table td {
+  vertical-align: middle;
+}
+
+.admin-table .actions-cell {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+/* Enhanced Section Headers */
+.admin-section h2 {
+  position: relative;
+  padding-left: 1rem;
+}
+
+.admin-section h2::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 4px;
+  height: 24px;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  border-radius: 2px;
+}
+
+/* Enhanced Reports List */
+.admin-section li {
+  position: relative;
+  padding: 1.25rem 0;
+  border-bottom: 1px solid #e2e8f0;
+  transition: all 0.3s ease;
+}
+
+.admin-section li:last-child {
+  border-bottom: none;
+}
+
+.admin-section li:hover {
+  background: rgba(102, 126, 234, 0.05);
+  border-radius: 12px;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+  margin-left: -1.5rem;
+  margin-right: -1.5rem;
+  transform: translateX(5px);
+}
+
+.admin-section li strong {
+  color: #2d3748;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.admin-section li span {
+  color: #667eea;
+  font-weight: 700;
+  font-size: 1.2rem;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Enhanced Stock Items */
+.stock-item {
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.stock-item::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+  transition: left 0.5s ease;
+}
+
+.stock-item:hover::after {
+  left: 100%;
+}
+
+/* Enhanced Form Controls */
+.stock-form select,
+.stock-form input {
+  border: 2px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 0.875rem 1rem;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  background: white;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.stock-form select:focus,
+.stock-form input:focus {
+  outline: none;
+  border-color: #667eea;
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1), 0 4px 8px rgba(0, 0, 0, 0.1);
+  transform: translateY(-1px);
+}
+
+/* Enhanced Header */
+.admin-header h1 {
+  position: relative;
+  display: inline-block;
+}
+
+.admin-header h1::after {
+  content: '';
+  position: absolute;
+  bottom: -5px;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(90deg, #667eea, #764ba2, #f093fb);
+  border-radius: 2px;
+}
+
+/* Enhanced Tabs */
+.admin-tabs button {
+  position: relative;
+  overflow: hidden;
+}
+
+.admin-tabs button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.5s ease;
+}
+
+.admin-tabs button:hover::before {
+  left: 100%;
+}
+
+/* Loading Animation for Stock Updates */
+.stock-item.updating {
+  animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* Enhanced Responsive Design */
 @media (max-width: 768px) {
-  .admin-panel {
-    padding: 1rem 0;
-  }
-  
-  .admin-header h1 {
-    font-size: 2rem;
-  }
-  
-  .admin-header p {
-    font-size: 1rem;
-  }
-  
-  .admin-tabs {
+  .admin-table .actions-cell {
+    flex-direction: column;
     gap: 0.25rem;
   }
   
-  .tab-button {
-    padding: 0.5rem 1rem;
-    font-size: 0.875rem;
+  .admin-table button {
+    width: 100%;
+    margin-right: 0;
+    margin-bottom: 0.25rem;
   }
   
-  .stats-grid {
-    grid-template-columns: repeat(2, 1fr);
+  .stock-form {
+    grid-template-columns: 1fr;
   }
   
-  .inventory-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-  
-  .section-header {
-    flex-direction: column;
-    gap: 1rem;
-    align-items: stretch;
-  }
-  
-  .users-table,
-  .requests-table {
-    padding: 1rem;
-  }
-  
-  table {
-    font-size: 0.875rem;
-  }
-  
-  th, td {
-    padding: 0.75rem 0.5rem;
+  .stock-form select,
+  .stock-form input,
+  .stock-form button {
+    width: 100%;
   }
 }
 
 @media (max-width: 480px) {
   .admin-header h1 {
-    font-size: 1.75rem;
+    font-size: 1.5rem;
   }
   
-  .stats-grid {
-    grid-template-columns: 1fr;
+  .admin-section h2 {
+    font-size: 1.25rem;
   }
   
-  .inventory-grid {
-    grid-template-columns: 1fr;
+  .stock-list {
+    grid-template-columns: repeat(2, 1fr);
   }
   
-  .admin-tabs {
-    flex-direction: column;
+  .admin-table th,
+  .admin-table td {
+    padding: 0.5rem;
+    font-size: 0.85rem;
   }
   
-  .tab-button {
-    width: 100%;
+  .blood-group-badge,
+  .status-badge {
+    font-size: 0.75rem;
+    padding: 0.2rem 0.5rem;
   }
 }
 
-/* Admin Dashboard Styles */
+/* Modern Admin Dashboard Styles */
 .admin-dashboard {
-  max-width: 1000px;
-  margin: 2rem auto;
-  background: #fff;
-  border-radius: 8px;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  min-height: 100vh;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
   padding: 2rem;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
 .admin-header {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  border-radius: 20px;
+  padding: 2rem;
   margin-bottom: 2rem;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+  position: relative;
+  overflow: hidden;
+}
+
+.admin-header::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #667eea, #764ba2, #f093fb);
 }
 
 .admin-header h1 {
-  margin: 0 0 0.5rem 0;
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #2d3748;
+  margin-bottom: 0.5rem;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
 }
 
-.admin-tabs {
+.admin-header p {
+  font-size: 1.1rem;
+  color: #718096;
+  margin-bottom: 0;
+}
+
+.admin-header .btn-secondary {
+  position: absolute;
+  top: 2rem;
+  right: 2rem;
+  background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+  border: none;
+  color: white;
+  padding: 0.75rem 1.5rem;
+  border-radius: 50px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(238, 90, 36, 0.3);
+}
+
+.admin-header .btn-secondary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(238, 90, 36, 0.4);
+}
+
+/* Admin Sections */
+.admin-sections {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: 2rem;
+  margin-bottom: 2rem;
+}
+
+.admin-section {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  border-radius: 20px;
+  padding: 2rem;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.admin-section:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+}
+
+.admin-section h2 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #2d3748;
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.admin-section h2::before {
+  content: '';
+  width: 4px;
+  height: 24px;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  border-radius: 2px;
+}
+
+/* Stock Management */
+.stock-form {
   display: flex;
   gap: 1rem;
+  align-items: center;
   margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.stock-form select,
+.stock-form input {
+  padding: 0.75rem 1rem;
+  border: 2px solid #e2e8f0;
+  border-radius: 12px;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  background: white;
+}
+
+.stock-form select:focus,
+.stock-form input:focus {
+  outline: none;
+  border-color: #667eea;
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.stock-form .btn-primary {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  border: none;
+  color: white;
+  padding: 0.75rem 1.5rem;
+  border-radius: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+}
+
+.stock-form .btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+}
+
+.stock-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+  gap: 1rem;
+}
+
+.stock-item {
+  background: linear-gradient(135deg, #f7fafc, #edf2f7);
+  border: 2px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 1rem 0.75rem;
+  text-align: center;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.stock-item::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #667eea, #764ba2);
+}
+
+.stock-item:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+  border-color: #667eea;
+}
+
+.stock-item strong {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #2d3748;
+  display: block;
+  margin-bottom: 0.5rem;
+}
+
+.stock-item div {
+  font-size: 0.9rem;
+  color: #718096;
+  font-weight: 600;
+}
+
+/* Reports Section */
+.admin-section ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.admin-section li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 0;
+  border-bottom: 1px solid #e2e8f0;
+  transition: all 0.3s ease;
+}
+
+.admin-section li:last-child {
+  border-bottom: none;
+}
+
+.admin-section li:hover {
+  background: rgba(102, 126, 234, 0.05);
+  border-radius: 8px;
+  padding-left: 1rem;
+  padding-right: 1rem;
+  margin-left: -1rem;
+  margin-right: -1rem;
+}
+
+.admin-section li strong {
+  color: #2d3748;
+  font-weight: 600;
+}
+
+.admin-section li span {
+  color: #667eea;
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+/* Tabs */
+.admin-tabs {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
 }
 
 .admin-tabs button {
-  padding: 0.5rem 1.5rem;
-  border: none;
-  border-radius: 4px;
-  background: #eee;
+  background: rgba(255, 255, 255, 0.9);
+  border: 2px solid #e2e8f0;
+  color: #718096;
+  padding: 1rem 2rem;
+  border-radius: 50px;
   cursor: pointer;
-  font-weight: 500;
-  transition: background 0.2s;
+  transition: all 0.3s ease;
+  font-weight: 600;
+  font-size: 1rem;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.admin-tabs button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+  border-color: #667eea;
+  color: #667eea;
 }
 
 .admin-tabs button.active {
-  background: #007bff;
-  color: #fff;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: white;
+  border-color: #667eea;
+  box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
 }
 
+/* Table Styles */
 .admin-content {
-  overflow-x: auto;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  border-radius: 20px;
+  padding: 2rem;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
 }
 
 .admin-table {
   width: 100%;
-  border-collapse: collapse;
-  margin-bottom: 2rem;
-}
-
-.admin-table th, .admin-table td {
-  padding: 0.75rem 1rem;
-  border-bottom: 1px solid #eee;
-  text-align: left;
+  border-collapse: separate;
+  border-spacing: 0;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
 }
 
 .admin-table th {
-  background: #f8f9fa;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: white;
+  font-weight: 600;
+  padding: 1.25rem 1rem;
+  text-align: left;
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.admin-table td {
+  padding: 1.25rem 1rem;
+  border-bottom: 1px solid #e2e8f0;
+  color: #4a5568;
+  font-weight: 500;
 }
 
 .admin-table tr:last-child td {
   border-bottom: none;
 }
 
+.admin-table tr:hover {
+  background: rgba(102, 126, 234, 0.05);
+}
+
 .admin-table button {
-  padding: 0.3rem 0.8rem;
+  background: linear-gradient(135deg, #667eea, #764ba2);
   border: none;
-  border-radius: 4px;
-  background: #007bff;
-  color: #fff;
+  color: white;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
   cursor: pointer;
+  transition: all 0.3s ease;
+  font-weight: 600;
+  font-size: 0.85rem;
   margin-right: 0.5rem;
-  font-size: 0.95rem;
-  transition: background 0.2s;
 }
 
 .admin-table button:last-child {
-  background: #dc3545;
+  background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+  margin-right: 0;
 }
 
 .admin-table button:hover {
-  opacity: 0.85;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* Animations */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.admin-content {
+  animation: fadeInUp 0.6s ease-out;
+}
+
+.admin-section {
+  animation: fadeInUp 0.6s ease-out;
+}
+
+.admin-section:nth-child(2) {
+  animation-delay: 0.1s;
+}
+
+.admin-section:nth-child(3) {
+  animation-delay: 0.2s;
 } 
